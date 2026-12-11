@@ -11,7 +11,7 @@ import java.util.UUID;
 @Repository
 public interface IAssignmentFileRepository extends JpaRepository<AssignmentFile, UUID> {
 
-    List<AssignmentFile> findByOrder_IdOrderByCreatedAtAsc(UUID orderId);
+    List<AssignmentFile> findByTransportOrder_IdOrderByCreatedAtAsc(UUID orderId);
 
-    Optional<AssignmentFile> findByIdAndOrder_Id(UUID id, UUID orderId);
+    Optional<AssignmentFile> findByIdAndTransportOrder_Id(UUID id, UUID orderId);
 }

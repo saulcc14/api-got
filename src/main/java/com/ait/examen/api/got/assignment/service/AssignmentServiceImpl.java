@@ -54,7 +54,7 @@ public class AssignmentServiceImpl implements IAssignmentService {
                 .addKeyValue("orderId", orderId)
                 .addKeyValue("driverId", driverId)
                 .log("Conductor asignado a la orden");
-        return assignmentMapper.toResponse(order, fileRepository.findByOrder_IdOrderByCreatedAtAsc(orderId));
+        return assignmentMapper.toResponse(order, fileRepository.findByTransportOrder_IdOrderByCreatedAtAsc(orderId));
     }
 
     @Override
@@ -62,7 +62,7 @@ public class AssignmentServiceImpl implements IAssignmentService {
     public AssignmentResponse getAssignment(UUID orderId) {
         TransportOrder order = getOrder(orderId);
         order.requireAssignment();
-        return assignmentMapper.toResponse(order, fileRepository.findByOrder_IdOrderByCreatedAtAsc(orderId));
+        return assignmentMapper.toResponse(order, fileRepository.findByTransportOrder_IdOrderByCreatedAtAsc(orderId));
     }
 
     @Override
@@ -96,7 +96,7 @@ public class AssignmentServiceImpl implements IAssignmentService {
     @Override
     @Transactional(readOnly = true)
     public StoredFile loadFile(UUID orderId, UUID fileId) {
-        AssignmentFile file = fileRepository.findByIdAndOrder_Id(fileId, orderId)
+        AssignmentFile file = fileRepository.findByIdAndTransportOrder_Id(fileId, orderId)
                 .orElseThrow(() -> new ApiException(ErrorCode.FILE_NOT_FOUND,
                         "No existe el archivo %s en la orden %s".formatted(fileId, orderId)));
         return new StoredFile(fileStorage.load(file.getStorageKey()), file.getContentType(),

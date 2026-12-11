@@ -120,7 +120,7 @@ class AssignmentServiceImplTest {
         ArgumentCaptor<AssignmentFile> saved = ArgumentCaptor.forClass(AssignmentFile.class);
         verify(fileRepository).saveAndFlush(saved.capture());
         assertThat(saved.getValue().getStorageKey()).isEqualTo("key-1");
-        assertThat(saved.getValue().getOrder()).isSameAs(order);
+        assertThat(saved.getValue().getTransportOrder()).isSameAs(order);
     }
 
     @Test
@@ -183,7 +183,7 @@ class AssignmentServiceImplTest {
     @Test
     void noDescargaUnArchivoDeOtraOrden() {
         UUID fileId = UUID.randomUUID();
-        when(fileRepository.findByIdAndOrder_Id(fileId, ORDER_ID)).thenReturn(Optional.empty());
+        when(fileRepository.findByIdAndTransportOrder_Id(fileId, ORDER_ID)).thenReturn(Optional.empty());
 
         assertThatThrownBy(() -> service.loadFile(ORDER_ID, fileId))
                 .isInstanceOf(ApiException.class)

@@ -39,7 +39,7 @@ public class AssignmentFile {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "order_id", nullable = false)
-    private TransportOrder order;
+    private TransportOrder transportOrder;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
@@ -64,7 +64,7 @@ public class AssignmentFile {
     public static AssignmentFile create(TransportOrder order, FileKind kind, String originalFilename,
                                         long sizeBytes, String storageKey) {
         AssignmentFile file = new AssignmentFile();
-        file.order = order;
+        file.transportOrder = order;
         file.category = kind.category();
         file.contentType = kind.contentType();
         file.originalFilename = originalFilename;
