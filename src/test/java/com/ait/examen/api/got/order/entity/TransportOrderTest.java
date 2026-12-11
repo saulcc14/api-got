@@ -39,6 +39,28 @@ class TransportOrderTest {
     }
 
     @Test
+    void reasignarElMismoConductorNoCambiaLaAsignacion() {
+        TransportOrder order = TransportOrder.create("CDMX", "Puebla");
+        order.assignDriver(activeDriver, NOW);
+
+        order.assignDriver(activeDriver, NOW.plusSeconds(300));
+
+        assertThat(order.getAssignedAt()).isEqualTo(NOW);
+    }
+
+    @Test
+    void permiteCambiarDeConductorMientrasLaOrdenSigaEnCreated() {
+        TransportOrder order = TransportOrder.create("CDMX", "Puebla");
+        Driver otherDriver = Driver.create("Eva Ruiz", "LIC-003", true);
+        order.assignDriver(activeDriver, NOW);
+
+        order.assignDriver(otherDriver, NOW.plusSeconds(300));
+
+        assertThat(order.getDriver()).isSameAs(otherDriver);
+        assertThat(order.getAssignedAt()).isEqualTo(NOW.plusSeconds(300));
+    }
+
+    @Test
     void rechazaAsignarUnConductorInactivo() {
         TransportOrder order = TransportOrder.create("CDMX", "Puebla");
 

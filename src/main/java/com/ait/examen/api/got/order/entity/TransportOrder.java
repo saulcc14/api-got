@@ -98,8 +98,16 @@ public class TransportOrder {
             throw new ApiException(ErrorCode.DRIVER_INACTIVE,
                     "El conductor %s no está activo".formatted(newDriver.getId()));
         }
+        if (isCurrentDriver(newDriver)) {
+            return; // idempotente: repetir la misma asignación no la modifica
+        }
         this.driver = newDriver;
         this.assignedAt = now;
+    }
+
+    private boolean isCurrentDriver(Driver candidate) {
+        return driver == candidate
+                || (driver != null && candidate.getId() != null && candidate.getId().equals(driver.getId()));
     }
 
     public void requireAssignment() {
