@@ -1,0 +1,49 @@
+# Levanta PostgreSQL y la API (perfil prod) con: docker compose up --build
+# Los valores por defecto son solo para evaluar en local; en un ambiente real define un archivo .env.
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: api-got-postgres
+    environment:
+      POSTGRES_DB: ${DB_NAME:-api_got}
+      POSTGRES_USER: ${DB_USER:-api_got}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-api_got}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api-got:
+    build:
+      context: .
+      args:
+        PROFILE: prod
+    image: api-got:1.0.0
+    container_name: api-got
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-api_got}
+      DB_USER: ${DB_USER:-api_got}
+      DB_PASSWORD: ${DB_PASSWORD:-api_got}
+      JWT_SECRET: ${JWT_SECRET:-solo-para-evaluacion-local-cambiar-en-serio-123}
+      API_USER: ${API_USER:-admin}
+      API_PASSWORD: ${API_PASSWORD:-admin123}
+    ports:
+      - "8080:8080"
+    volumes:
+      - api-got-storage:/app/storage
+      - api-got-logs:/app/logs
+
+volumes:
+  postgres-data:
+  api-got-storage:
+  api-got-logs:
