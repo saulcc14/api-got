@@ -5,7 +5,6 @@ import org.springframework.data.domain.Page;
 import java.util.List;
 import java.util.function.Function;
 
-/** Página estable para el contrato JSON (no expone la clase interna de Spring Data). */
 public record PageResponse<T>(
         List<T> content,
         int page,

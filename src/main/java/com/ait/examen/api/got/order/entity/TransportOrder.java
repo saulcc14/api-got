@@ -66,9 +66,6 @@ public class TransportOrder {
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
 
-    @Version
-    private Long version;
-
     public static TransportOrder create(String origin, String destination) {
         TransportOrder order = new TransportOrder();
         order.origin = origin;

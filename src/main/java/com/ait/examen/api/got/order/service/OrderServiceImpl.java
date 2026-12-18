@@ -58,7 +58,6 @@ public class OrderServiceImpl implements IOrderService {
         TransportOrder order = getOrder(id);
         OrderStatus previous = order.getStatus();
         order.changeStatus(target);
-        // saveAndFlush: detecta conflictos de versión aquí y devuelve updatedAt ya actualizado
         TransportOrder saved = orderRepository.saveAndFlush(order);
         log.atInfo()
                 .addKeyValue("orderId", id)

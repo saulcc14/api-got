@@ -3,14 +3,6 @@ package com.ait.examen.api.got.order.entity;
 import java.util.EnumSet;
 import java.util.Set;
 
-/**
- * Estados de una orden y el único lugar donde se define su flujo:
- * <pre>
- * CREATED ──► IN_TRANSIT ──► DELIVERED
- *    │             │
- *    └──► CANCELLED ◄┘
- * </pre>
- */
 public enum OrderStatus {
     CREATED,
     IN_TRANSIT,

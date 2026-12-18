@@ -22,7 +22,7 @@ public class AuthController {
     private final IAuthService authService;
 
     @PostMapping("/token")
-    @SecurityRequirements // público: no requiere token
+    @SecurityRequirements
     @Operation(summary = "Obtener un token JWT")
     public TokenResponse token(@Valid @RequestBody TokenRequest request) {
         return authService.issueToken(request);

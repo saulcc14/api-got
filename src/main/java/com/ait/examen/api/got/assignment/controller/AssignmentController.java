@@ -33,7 +33,7 @@ import java.util.UUID;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/v1/orders/{orderId}/assignment")
-@Tag(name = "Asignación de órdenes")
+@Tag(name = "Asignacion de ordenes")
 public class AssignmentController {
 
     private final IAssignmentService assignmentService;

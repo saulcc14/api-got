@@ -5,8 +5,7 @@ CREATE TABLE driver (
     name           VARCHAR(150) NOT NULL,
     license_number VARCHAR(50)  NOT NULL,
     active         BOOLEAN      NOT NULL,
-    created_at     TIMESTAMP WITH TIME ZONE NOT NULL,
-    version        BIGINT       NOT NULL,
+    created_at     TIMESTAMP WITH TIME ZONE NOT NULL
     CONSTRAINT uk_driver_license_number UNIQUE (license_number)
 );
 
@@ -20,8 +19,7 @@ CREATE TABLE transport_order (
     driver_id   UUID,
     assigned_at TIMESTAMP WITH TIME ZONE,
     created_at  TIMESTAMP WITH TIME ZONE NOT NULL,
-    updated_at  TIMESTAMP WITH TIME ZONE NOT NULL,
-    version     BIGINT       NOT NULL,
+    updated_at  TIMESTAMP WITH TIME ZONE NOT NULL
     CONSTRAINT ck_transport_order_status CHECK (status IN ('CREATED', 'IN_TRANSIT', 'DELIVERED', 'CANCELLED')),
     CONSTRAINT fk_transport_order_driver FOREIGN KEY (driver_id) REFERENCES driver (id)
 );
